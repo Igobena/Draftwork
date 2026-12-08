@@ -1,0 +1,11 @@
+Most of your work in this period was adapting standard (STD) drawings to new hulls (GB54-24 to GB54-27). The drawings are generally complete; most comments are about details the workshop needs and about carrying the right information over from previous hulls.
+
+What to keep doing:
+- Covering a large number of drawings across several hulls in a short time.
+- Drawings like 407-02, 501-02 and 500-14 came back with only one comment.
+
+What to focus on next:
+- Apply previous comments before resubmitting. On 407-04 (STD B) the checker had to write "check on previous comments" and "double formica as Wali asked". Go through the last checked PDF and answer every comment in the PDF.
+- Think about the workshop: teak and lamination templates (308-01, 409-00), oversize "extra" on fitted parts (407-01, 407-02), and parts shown in the cut file / exploded view (408-01).
+- Function and access: removable floor for the washer (407-00), access to the outlet and CO detector (409-06), slot orientation (405-08), centred louvers (408-01).
+- Title block when copying a drawing to a new hull: revision letter, issued STD revision and the drawing number matching Workforce (501-11, 502-02).

@@ -1,0 +1,11 @@
+You worked on a smaller set of drawings in this period (cockpit, genset support, forward cabin, saloon shelf, stbd forward cabinet). Most comments are about drawing conventions and checking the drawing against the boat, not about the design itself.
+
+What to keep doing:
+- 401-00 and 409-03 came back with few written comments, mostly small dimension fixes.
+
+What to focus on next:
+- Title block when starting from another hull's drawing: hull number, drawing number and date must be updated (300-06 still showed GB5426 data on a GB54-28 drawing).
+- Drawing conventions: clouds are only for revisions, use the standard colour for STD A, standard grey hatch, clean crop views.
+- Check the drawing in context: show the liner and bulkheads, hide duplicated geometry, and confirm parts are not touching (drawer on 501-03).
+- Dimensions: keep them clear and not overlapping, and check section sizes against the model (409-03: 5 mm / 10 mm).
+- Many markups had no written comment; look at the pictures in this report and ask if anything is unclear.

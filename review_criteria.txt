@@ -1,0 +1,337 @@
+# =====================================================================================
+#  DRAWING REVIEW CRITERIA
+#  Used by drawing_review_analyzer.py (Excel report) AND drafter_feedback.py (feedback PDF).
+#  Edit this file, save, and re-run. No code changes needed.
+#
+#  HOW IT WORKS
+#  * Every reviewer comment is checked against the categories from TOP to BOTTOM.
+#    The FIRST category with a matching keyword wins, so order matters:
+#    put specific categories above general ones.
+#  * Keywords are not case sensitive and match anywhere in the comment:
+#    "hinge" also matches "hinges" and "Hinge position".
+#
+#  FORMAT
+#    [Category name]          one block per category, in priority order
+#    severity: Major          Major / Minor / Info / Review
+#    weight: 3                how much it counts. 0 = not counted as a correction
+#    advice: ...              one line, printed in the feedback PDF for this category
+#    keywords:                then ONE keyword per line, indented
+#        hinge
+#        screw
+#
+#  KEYWORD TRICKS (optional; plain words are enough most of the time)
+#    \bnut\b      whole word only: "nut", not "minute"
+#    \bpin         word start: "pin", "pins", not "spin"
+#    doesn.?t     .? = any one character or none: "doesnt", "doesn't", "doesn`t"
+#    colou?r      ? = previous letter optional: "color", "colour"
+#    (a|b)        either a or b: "as (marzi|wali) ask"
+#    ^ ... $      the WHOLE comment must be exactly this
+#    \d           any digit,  \s  any space
+#  Characters with a special meaning:  . ? * + ( ) [ ] { } | ^ $ \
+#  To match one of them literally put \ in front, e.g.  1\.5   or  \?
+#
+#  Lines starting with # are notes and are ignored.
+#  "No written comment" and "Unclassified" are filled in automatically: keep them
+#  last and leave their keywords empty (you can still change their weight/advice).
+#
+#  Quick check after editing (no PDFs read, takes seconds):
+#      python check_criteria.py
+# =====================================================================================
+
+
+[Not a correction]
+severity: Info
+weight: 0
+advice: 
+keywords:
+    ^\s*GB\s?54-?\d{2}(\s*/\s*\d{2})?\s*$
+    ^\W*\w?\W*$
+    ^\s*\(?down\s*/\s*close position\)?\s*$
+
+[Previous feedback not applied]
+severity: Major
+weight: 3
+advice: Before resubmitting, open the previous checked PDF and go through every comment one by one. Reply to each one in the PDF (done / not done and why) so the checker can see it was handled.
+keywords:
+    previous comment
+    follow previous
+    check on previous
+    as (wal+i|marzi|sahwali|rod\w*|michael\w*) ask
+    same comment
+    \bagain\b
+    already (told|comment|mention)
+
+[Clash / Fit / Clearance]
+severity: Major
+weight: 3
+advice: Check the part against everything around it in the 3D model (liners, hatches, bulkheads, other furniture). Run an interference check and look at sections through tight areas before issuing.
+keywords:
+    clash
+    interfer
+    \bfoul
+    not fit
+    doesn.?t fit
+    won.?t fit
+    clearance
+    \bgap\b
+    collid
+    too tight
+    touching
+    hitting
+
+[Consistency with other boats / standard]
+severity: Major
+weight: 2
+advice: Before starting a hull-specific drawing, open the same drawing from the previous hulls and the standard (STD) version. Re-use the agreed solution unless there is a reason to change it, and say why.
+keywords:
+    follow gb
+    like 54
+    54-\d\d example
+    other boats?
+    same as
+    same deck
+    consider to arrange
+    std a layout
+    isn.?t this standard
+    why standard
+    standard a\b
+    custom not standard
+    previous (boat|drawing|hull)s?
+    as what you did
+    did in 54
+    #\d\d\s*vs
+    drawings that were issue
+    similar arrang
+
+[Templates / Cut files / Allowances]
+severity: Major
+weight: 2
+advice: Remember what the workshop needs to build it: teak/lamination templates, oversize allowance on parts that are fitted on the boat, and parts shown in the cut file / exploded view.
+keywords:
+    template
+    cut ?file
+    oversize
+    exploded
+    \bextra\b
+    give more
+    just in case
+    \bcnc\b
+    \bnest
+    \bdxf\b
+
+[Function / Access / Buildability]
+severity: Major
+weight: 3
+advice: Think about how the part is built, installed and serviced: access to outlets and equipment, removable panels, orientation of slots, drawers and doors opening without hitting anything.
+keywords:
+    acc?ess?\b
+    removable
+    come out
+    servic
+    upside down
+    turned
+    \bslots?\b
+    louver
+    going to build
+    construct
+    install
+    knife block
+    outlet
+    detector
+    carpet tuck
+    drawer
+    \bpin\b
+    partition
+    \bbin\b
+
+[Hardware / Fixings]
+severity: Major
+weight: 3
+advice: Check hardware positions and fixings against the parts around them (cleats, hinges, runners).
+keywords:
+    hinge
+    screw
+    bolt
+    \bnut\b
+    latch
+    \bcatch
+    handle
+    knob
+    fixing
+    bracket
+    cleat
+    dowel
+    biscuit
+    magnet
+    \block\b
+    runner
+    \bslide
+    gas strut
+
+[Equipment / Spec (JC)]
+severity: Major
+weight: 2
+advice: Check every piece of equipment against the JC / spec list: model, size, and who supplies it. Use the full description and part number, and ask for the JC to be updated when the model changes.
+keywords:
+    \bjc\b
+    \bspec\b
+    fridge
+    cooler
+    wine
+    bbq
+    griddle
+    filter
+    \bvent\b
+    drain
+    rope light
+    \bhood\b
+    speaker
+    glass
+    appliance
+    equipment
+    provided
+    supplied
+    owner
+    dealer
+    reina
+    vitrifrigo
+
+[Material / Finish]
+severity: Major
+weight: 2
+advice: Confirm material, thickness and finish of every face (e.g. formica both sides, veneer direction) against the spec and the previous hulls.
+keywords:
+    formica
+    laminat
+    venee?a?r
+    vinyl
+    vinly
+    carpet
+    \bply\b
+    plywood
+    \bteak\b
+    \boak\b
+    \bmdf\b
+    corian
+    acrylic
+    stainless
+    alumin
+    finish
+    grain
+    edging
+    edge ?band
+    varnish
+    paint
+    lacquer
+    both sides?
+    material
+    \bthk\b
+    thickness
+    e-? ?rubber
+
+[Missing information]
+severity: Major
+weight: 2
+advice: Before issuing, ask: can the workshop build this without asking me? Show every part, section, location and note they need (liners, hooks, bulkheads, gas pressure, etc.).
+keywords:
+    missing
+    not shown
+    \bshow\b
+    please add
+    \badd\b
+    specif
+    need(s)? to (show|add)
+    location
+    update and add
+
+[Drawing presentation / Clarity]
+severity: Minor
+weight: 1
+advice: Keep the sheet clean: dimensions not overlapping, standard hatch and colours, no revision clouds unless it is a revision, delete unused views and hidden geometry. Use the agreed names and full descriptions.
+keywords:
+    clear
+    clean
+    cloud
+    hatch
+    colou?r
+    gr[ae]y
+    crop
+    section here
+    \bview\b
+    layout
+    \bmove\b
+    \bhide\b
+    delete
+    blank
+    leader
+    balloon
+    arrow
+    spell
+    typo
+    scale
+    format
+    smaller
+    too (big|small)
+    \bname\b
+    description
+    not sofa
+    label
+
+[Dimension / Size]
+severity: Major
+weight: 2
+advice: Check every key dimension against the 3D model and the boat (overall sizes, distances between furniture, door sizes). Dimension what the workshop needs to set out, from fixed references.
+keywords:
+    \d+(\.\d+)?\s?mm\b
+    \bdim(ension)?s?\b
+    length
+    width
+    height
+    depth
+    radius
+    offset
+    make\s+\d
+    shorten
+    lengthen
+    \bsize\b
+    angle
+    \beq\b
+    in ?line
+    moved
+    position
+    \bhigh\b
+    ^\s*(?!54\d\d\s*$)\d+(\.\d+)?\s*$
+
+[Title block / Numbering]
+severity: Minor
+weight: 1
+advice: Check the title block before issuing: drawing number (matching Workforce), hull number, revision letter, date and revision table.
+keywords:
+    title block
+    \brev(ision)?\b
+    drawing (no|number)
+    dwg
+    update date
+    \bdate\b
+    workforce
+    gb\s?54-?\d\d
+    \b54\d\d\b
+
+[Question / Clarification]
+severity: Info
+weight: 0
+advice: 
+keywords:
+    \?
+
+[No written comment]
+severity: Review
+weight: 1
+advice: The checker marked these areas without writing a comment. Look at the picture; if the reason is not obvious, ask the checker.
+keywords:
+
+[Unclassified]
+severity: Review
+weight: 1
+advice: 
+keywords:

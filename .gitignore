@@ -1,0 +1,19 @@
+# Drawings and other company files: never in git (copy them separately)
+*.pdf
+*.PDF
+*.dwg
+*.DWG
+#History/
+history/
+
+# Generated outputs (re-created by the scripts)
+*.xlsx
+feedback/
+review_data/page/
+review_data/crops_cache/
+review_data/proposals/
+.check_criteria_last.json
+
+# Python
+__pycache__/
+*.pyc

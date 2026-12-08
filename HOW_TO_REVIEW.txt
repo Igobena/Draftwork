@@ -1,0 +1,30 @@
+DRAWING REVIEW: HOW THE PIECES FIT
+==================================
+Drawing PDFs are only ever READ. No script writes to, edits or deletes them.
+
+1. New checked drawings
+     python drawing_review_analyzer.py "#History"           Excel history report
+     python review_tools/export_comments.py "#History"      comments + pictures for the review page
+   then ask Claude to update the review page from review_data/page.
+
+2. Review in the page  (Drawing Comment Review artifact)
+     Each comment: Pending / Include / Exclude, category (or + New category), your note,
+     "show my note in the feedback PDF". Everything saves as you click.
+     Press "Export decisions" -> review_decisions_<date>_<time>.json in Downloads.
+
+3. File the export
+     python review_tools/import_labels.py
+       -> review_data/decisions/history/      every export, kept forever
+       -> review_data/decisions/latest.json   what the scripts use
+       -> review_data/decisions/export_log.json   timeline of every export and what changed
+
+4. Feedback
+     python drafter_feedback.py "#History"            only drawings whose comments are all reviewed
+     python drafter_feedback.py "#History" --draft    everything, marked DRAFT
+
+5. Improve the keywords from your decisions
+     python review_tools/learn_criteria.py             report + proposal in review_data/proposals/
+     python review_tools/learn_criteria.py --apply     use the proposal (old file kept in criteria_history/)
+     python check_criteria.py                          quick check of review_criteria.txt (seconds)
+
+Files you edit by hand: review_criteria.txt, feedback_notes/<Drafter>.txt. Nothing else.
